@@ -1,0 +1,14 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# 用户词库：在 ... 之后每行一个词条，格式为
+#   词<Tab>全拼（音节之间用空格分隔）<Tab>权重
+# 权重可省略。ü 写作 v，如「绿色	lv se」。
+# 词条按自然码双拼输入，可参与造句。修改后需重新部署。
+
+---
+name: zrm_user
+version: "1.0"
+sort: by_weight
+...
+双拼输入法	shuang pin shu ru fa	1000

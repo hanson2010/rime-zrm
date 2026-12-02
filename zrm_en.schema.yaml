@@ -1,0 +1,124 @@
+# Rime schema
+# encoding: utf-8
+#
+# 英文输入，与自然码双拼配合使用。
+# 「单词」状态：首选始终是输入的原始字母，空格和标点按原样上屏；英文单词只作为候选提示，点选才上屏。
+# 「字母」状态：直接输入字母，不显示候选。
+# 不记录输入习惯。
+# 词库来自 https://github.com/iDvel/rime-ice
+
+schema:
+  schema_id: zrm_en
+  name: 自然码（英文）
+  version: "1.0"
+  author:
+    - Hanson Hu
+  description: |
+    英文输入，候选提示来自雾凇拼音英文词库，不记录输入。
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [ 英, Ａ ]
+  - name: en_raw          # 键盘上的「单词/字母」键：字母 = 直接输入字母，不提示单词
+    states: [ 单词, 字母 ]
+
+engine:
+  processors:
+    - lua_processor@*zrm_en_raw  # 「字母」状态下直接输入，见 lua/zrm_en_raw.lua
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - echo_translator    # 词库无匹配时给出原始输入
+    - punct_translator
+    - table_translator@custom_phrase  # 自定义短语 zrm_phrase.txt，排在原始输入之后
+    - table_translator
+  filters:
+    - lua_filter@*zrm_raw_first  # 原始输入排第一，见 lua/zrm_raw_first.lua
+    - uniquifier
+
+speller:
+  alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA0123456789
+  initials: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA
+  delimiter: ""
+  algebra:
+    - derive/[.]//
+    - derive/[+]//
+    - derive/[@]//
+    - derive/[-]//
+    - derive/[_]//
+    - derive/[^a-zA-Z0-9]//
+    - erase/^[^a-zA-Z0-9].+$/
+    - derive/^.+$/\L$0/
+    - derive/^.+$/\U$0/
+    - derive/^./\U$0/
+
+translator:
+  dictionary: zrm_en
+  enable_completion: true
+  enable_sentence: false
+  enable_user_dict: false   # 不记录输入
+  comment_format:
+    - xform/.*//
+
+# 自定义短语：与自然码方案共用 zrm_phrase.txt
+custom_phrase:
+  dictionary: ""
+  user_dict: zrm_phrase
+  db_class: stabledb
+  enable_completion: false
+  enable_sentence: false
+  initial_quality: 99
+
+# 空格和标点在输入中途按下时，先上屏原始输入，再输出该字符本身
+punctuator:
+  use_space: true
+  half_shape: &ascii
+    " ": " "
+    "!": "!"
+    "\"": "\""
+    "#": "#"
+    "$": "$"
+    "%": "%"
+    "&": "&"
+    "'": "'"
+    "(": "("
+    ")": ")"
+    "*": "*"
+    "+": "+"
+    ",": ","
+    "-": "-"
+    ".": "."
+    "/": "/"
+    ":": ":"
+    ";": ";"
+    "<": "<"
+    "=": "="
+    ">": ">"
+    "?": "?"
+    "@": "@"
+    "[": "["
+    "\\": "\\"
+    "]": "]"
+    "^": "^"
+    "_": "_"
+    "`": "`"
+    "{": "{"
+    "|": "|"
+    "}": "}"
+    "~": "~"
+  full_shape: *ascii
+
+# 中/英键发送 Control+Shift+F12，直接切换到 zrm；Control+Shift+1 切换到方案列表中的下一个方案
+key_binder:
+  bindings:
+    - { when: always, accept: Control+Shift+F12, select: zrm }
+    - { when: always, accept: Control+Shift+1, select: .next }

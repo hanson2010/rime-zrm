@@ -1,0 +1,13 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# 英文词库，供 zrm_en 方案使用。
+
+---
+name: zrm_en
+version: "1.0"
+sort: by_weight
+import_tables:
+  - en_dicts/en_ext  # 补充词库（与 en 有重复，需放在前面）
+  - en_dicts/en      # 英文主词库
+...

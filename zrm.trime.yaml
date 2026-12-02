@@ -1,0 +1,391 @@
+# Trime theme
+# encoding: utf-8
+#
+# 自然码主题：在同文自带主题 trime.yaml 基础上，提供中文、英文、数字三个键盘、分类符号面板、
+# 浅色和深色两套冷色调配色，以及霞鹜文楷字体（fonts/LXGWWenKai-Medium.ttf）。
+# 本文件由 scripts/gen_theme.py 生成：修改主题请改该脚本后重新生成，不要直接编辑本文件。
+# 键盘 zrm、zrm_en 分别与方案 zrm、zrm_en 同名，切换到该方案时自动使用。
+
+__include: trime:/
+
+config_version: "3.0"
+name: 自然码
+author: Hanson Hu
+
+style:
+  # 字体：放在用户数据文件夹的 fonts/ 中；缺少字体文件时使用系统字体。
+  # 按键上的字母、数字和英文符号用粗体 Comic Neue Bold（字形与霞鹜文楷的西文相近），汉字用霞鹜文楷。
+  # latin_font 会排在每种字体之前，因此留空，否则按键字母也会使用霞鹜文楷。
+  key_font: [ ComicNeue-Bold.ttf, LXGWWenKai-Medium.ttf ]
+  label_font: LXGWWenKai-Medium.ttf
+  symbol_font: LXGWWenKai-Medium.ttf
+  preview_font: LXGWWenKai-Medium.ttf
+  popup_font: LXGWWenKai-Medium.ttf
+  candidate_font: LXGWWenKai-Medium.ttf
+  comment_font: LXGWWenKai-Medium.ttf
+  text_font: LXGWWenKai-Medium.ttf
+  latin_font: []
+  hanb_font: LXGWWenKai-Medium.ttf
+  # 字号与尺寸
+  # 按键字号：单字符键 22（在各键上单独设置），文字标签（「123」「回车」「自然码」等）18。
+  key_text_size: 18          # 默认字号；也用于符号面板的符号和底部按键，与空格键相同
+  key_long_text_size: 18     # 多字标签
+  symbol_text_size: 14       # 键上方的长按符号
+  label_text_size: 14        # 候选序号
+  candidate_text_size: 20    # 候选字；也用于符号面板的分类标签
+  comment_text_size: 12
+  candidate_view_height: 34
+  preview_text_size: 36
+  preview_height: 64
+  round_corner: 9
+  enter_labels:
+    go: 前往
+    done: 完成
+    next: 下一项
+    pre: 上一项
+    search: 搜索
+    send: 发送
+    default: 换行
+
+# 候选栏空闲时的按钮：左侧「设置」，右侧依次为收起键盘、剪贴板、表情
+tool_bar:
+  button_font: LXGWWenKai-Medium.ttf
+  primary_button:
+    foreground:
+      style: "ic@cog_outline"
+    action: Settings
+    long_press_action: Menu
+  buttons:
+    - foreground:
+        style: "ic@keyboard_close"
+      action: Hide
+    - foreground:
+        style: "ic@clipboard"
+      action: clipboard_window
+    - foreground:
+        style: "ic@emoticon"
+      action: zrm_emoji
+
+# 符号面板（也是表情、剪贴板面板）：上方为分类标签，底部为返回、空格、退格、回车
+liquid_keyboard:
+  single_width: 33
+  key_height: 44
+  margin_x: 2
+  fixed_key_bar:
+    position: bottom
+    keys: [liquid_keyboard_exit, space1, BackSpace, Return2]
+  keyboards: [history, zrm_cn, zrm_ascii, zrm_math, zrm_unit, zrm_list, zrm_shape, emoji, yanwenzi]
+  history:
+    name: 常用
+    type: HISTORY
+  zrm_cn:
+    name: 中文
+    type: SINGLE
+    keys: ["，", "。", "、", "？", "！", "：", "；", "“", "”", "‘", "’", "（", "）", "《", "》", "〈", "〉", "【", "】", "「", "」", "『", "』", "〔", "〕", "……", "——", "·", "～", "￥"]
+  zrm_ascii:
+    name: 英文
+    type: SINGLE
+    keys: [',', '.', '?', '!', ':', ';', '''', '"', '(', ')', '[', ']', '{', '}', '<', '>', '@', '#', '$', '%', '&', '*', '+', '-', '=', '/', '\', '|', '_', '~', '^', '`']
+  zrm_math:
+    name: 数学
+    type: SINGLE
+    keys: "+−×÷=≠≈±<>≤≥%‰√∞π°′″∑∏∫∠⊥∥∈∉∩∪⊂⊃∴∵∀∃¬∧∨αβγδθλμσφω"
+  zrm_unit:
+    name: 单位
+    type: SINGLE
+    keys: "￥$€£¥¢₩₽₹℃℉㎡㎥㎜㎝㎞㎎㎏㏄㎖¹²³⁴ⁿ₁₂₃½⅓¼¾№℡™©®"
+  zrm_list:
+    name: 序号
+    type: SINGLE
+    keys: "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳⑴⑵⑶⑷⑸⑹⑺⑻⑼⑽⒈⒉⒊⒋⒌⒍⒎⒏⒐⒑㈠㈡㈢㈣㈤㈥㈦㈧㈨㈩ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹ"
+  zrm_shape:
+    name: 图形
+    type: SINGLE
+    keys: "→←↑↓↔↕⇒⇐⇔↗↘↙↖★☆●○◎◆◇■□▲△▼▽※§¶†‡✓✗✔✘♠♥♦♣♪♫☀☁☂☎✉✂☑☒♀♂"
+  emoji:
+    name: 表情
+  yanwenzi:
+    name: 颜文字
+
+preset_color_schemes:
+  default:
+    name: 自然码／浅色
+    dark_scheme: zrm_dark
+    # 候选栏
+    back_color: 0xeef3f8
+    border_color: 0xeef3f8
+    candidate_text_color: 0x1e293b
+    comment_text_color: 0x64748b
+    label_color: 0x64748b
+    candidate_separator_color: 0xd5dee8
+    hilited_candidate_back_color: 0xdcebf3
+    hilited_candidate_text_color: 0x0e7490
+    hilited_comment_text_color: 0x0e7490
+    hilited_label_color: 0x0e7490
+    hilited_candidate_button_color: 0xd5dee8
+    text_color: 0x1e293b
+    text_back_color: 0xf8fbfd
+    hilited_text_color: 0x0e7490
+    hilited_back_color: 0xeef3f8
+    # 键盘
+    keyboard_back_color: 0xdde5ee
+    key_back_color: 0xf8fbfd
+    key_text_color: 0x1e293b
+    key_symbol_color: 0x66768a
+    hilited_key_back_color: 0xc5d1de
+    hilited_key_text_color: 0x1e293b
+    hilited_key_symbol_color: 0x66768a
+    off_key_back_color: 0xc9d4e0
+    off_key_text_color: 0x1e293b
+    hilited_off_key_back_color: 0xf8fbfd
+    hilited_off_key_text_color: 0x1e293b
+    on_key_back_color: 0xbf5c0f
+    on_key_text_color: 0xffffff
+    hilited_on_key_back_color: 0x9a4a0c
+    hilited_on_key_text_color: 0xffffff
+    preview_back_color: 0xf8fbfd
+    preview_text_color: 0x1e293b
+    shadow_color: 0x000000
+    # 各键盘的按键底色与强调色（回车键）
+    zh_key_back_color: 0xf8fbfd
+    zh_accent_color: 0x0f7f8f
+    en_key_back_color: 0xf6f9fe
+    en_func_back_color: 0xc6d5ee
+    zh_func_back_color: 0xc9d4e0
+    en_accent_color: 0x2f6fd1
+    # 底部切换行：当前键盘强调色的浅色底
+    zh_bar_back_color: 0xd4ecef
+    zh_bar_text_color: 0x0b5d69
+    en_bar_back_color: 0xd8e4f7
+    en_bar_text_color: 0x234f97
+    accent_text_color: 0xffffff
+
+  zrm_dark:
+    name: 自然码／深色
+    light_scheme: default
+    # 候选栏
+    back_color: 0x111a24
+    border_color: 0x111a24
+    candidate_text_color: 0xe2e8f0
+    comment_text_color: 0x8193a7
+    label_color: 0x8193a7
+    candidate_separator_color: 0x223140
+    hilited_candidate_back_color: 0x1d2c3a
+    hilited_candidate_text_color: 0x5fd4e0
+    hilited_comment_text_color: 0x5fd4e0
+    hilited_label_color: 0x5fd4e0
+    hilited_candidate_button_color: 0x223140
+    text_color: 0xe2e8f0
+    text_back_color: 0x1a2633
+    hilited_text_color: 0x5fd4e0
+    hilited_back_color: 0x111a24
+    # 键盘
+    keyboard_back_color: 0x0c131b
+    key_back_color: 0x1f2b38
+    key_text_color: 0xe2e8f0
+    key_symbol_color: 0x9fb0c3
+    hilited_key_back_color: 0x2d3d4e
+    hilited_key_text_color: 0xe2e8f0
+    hilited_key_symbol_color: 0x9fb0c3
+    off_key_back_color: 0x16212c
+    off_key_text_color: 0xe2e8f0
+    hilited_off_key_back_color: 0x1f2b38
+    hilited_off_key_text_color: 0xe2e8f0
+    on_key_back_color: 0xe08a2e
+    on_key_text_color: 0x0c131b
+    hilited_on_key_back_color: 0xc27420
+    hilited_on_key_text_color: 0x0c131b
+    preview_back_color: 0x2d3d4e
+    preview_text_color: 0xe2e8f0
+    shadow_color: 0x000000
+    # 各键盘的按键底色与强调色（回车键）
+    zh_key_back_color: 0x1f2b38
+    zh_accent_color: 0x1395a6
+    en_key_back_color: 0x1e2a3d
+    en_func_back_color: 0x1a2a44
+    zh_func_back_color: 0x16212c
+    en_accent_color: 0x3b7be0
+    zh_bar_back_color: 0x143840
+    zh_bar_text_color: 0x7fd8e2
+    en_bar_back_color: 0x1a2c48
+    en_bar_text_color: 0x93b8f5
+    accent_text_color: 0xffffff
+
+preset_keys:
+  zrm_shift: {label: "⇧", send: Shift_L, shift_lock: click}      # 中文键盘：单击锁定大写，再按解除
+  zrm_shift_en: {label: "⇧", send: Shift_L, shift_lock: long}    # 英文键盘：单击只大写下一个字母，长按锁定
+  zrm_backspace: {label: "⌫", repeatable: true, send: BackSpace}
+  zrm_space_zh: {label: 自然码, repeatable: false, functional: false, send: space}
+  zrm_space_en: {label: 英文, repeatable: false, functional: false, send: space}
+  zrm_space_num: {label: 空格, repeatable: false, functional: false, send: space}
+  zrm_return_raw: {label: 回车, send: Return}
+  zrm_to_en: {label: 中→英, send: Control+Shift+F12}   # 切换到方案 zrm_en
+  zrm_to_zh: {label: 英→中, send: Control+Shift+F12}   # 切换到方案 zrm
+  zrm_trad: {toggle: traditionalization, send: SWITCH_CHARSET, states: [ 简, 繁 ]}   # 显示当前状态，单击切换
+  zrm_en_raw: {toggle: en_raw, send: SWITCH_CHARSET, states: [ 单词, 字母 ]}
+  zrm_number: {label: "123", send: Eisu_toggle, select: zrm_number}
+  # 符号面板：option 为要打开的分类名称
+  zrm_symbols: {label: 符, send: FUNCTION, command: liquid_keyboard, option: 中文}
+  zrm_symbols_ascii: {label: 符, send: FUNCTION, command: liquid_keyboard, option: 英文}
+  zrm_emoji: {label: 表情, send: FUNCTION, command: liquid_keyboard, option: 表情}
+  # 输入中途切换到数字键盘、符号面板、表情时先上屏：中文上屏首选，英文上屏原始字母
+  zrm_number_zh: {label: "123", text: "{space}{zrm_number}"}
+  zrm_symbols_zh: {label: 符, text: "{space}{zrm_symbols}"}
+  zrm_number_en: {label: "123", text: "{Return}{zrm_number}"}
+  zrm_symbols_en: {label: 符, text: "{Return}{zrm_symbols_ascii}"}
+  zrm_emoji_zh: {label: 表情, text: "{space}{zrm_emoji}"}
+  zrm_emoji_en: {label: 表情, text: "{Return}{zrm_emoji}"}
+  zrm_to_en_zh: {label: 中→英, text: "{space}{zrm_to_en}"}
+  zrm_to_zh_en: {label: 英→中, text: "{Return}{zrm_to_zh}"}
+
+# 键盘：zrm 中文，zrm_en 英文，zrm_number 数字（符号在符号面板 liquid_keyboard 中）
+preset_keyboards:
+  number:                       # 应用请求数字输入时使用
+    import_preset: zrm_number
+  zrm:
+    name: 自然码双拼
+    author: Hanson Hu
+    ascii_mode: 0
+    reset_ascii_mode: true
+    label_transform: uppercase
+    lock: true
+    width: 10
+    height: 50
+    keyboard_height: 270
+    keyboard_height_land: 190
+    horizontal_gap: 6
+    vertical_gap: 8
+    round_corner: 9
+    keys:
+      - {click: q, long_click: '1', swipe_up: '1', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: w, long_click: '2', swipe_up: '2', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: e, long_click: '3', swipe_up: '3', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: r, long_click: '4', swipe_up: '4', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: t, long_click: '5', swipe_up: '5', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: y, long_click: '6', swipe_up: '6', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: u, long_click: '7', swipe_up: '7', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: i, long_click: '8', swipe_up: '8', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: o, long_click: '9', swipe_up: '9', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: p, long_click: '0', swipe_up: '0', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {width: 5}
+      - {click: a, long_click: '~', swipe_up: '~', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: s, long_click: '@', swipe_up: '@', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: d, long_click: '#', swipe_up: '#', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: f, long_click: '!', swipe_up: '!', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: g, long_click: '%', swipe_up: '%', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: h, long_click: '&', swipe_up: '&', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: j, long_click: '*', swipe_up: '*', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: k, long_click: '(', swipe_up: '(', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: l, long_click: ')', swipe_up: ')', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {width: 5}
+      - {click: zrm_shift, key_text_size: 22, key_back_color: zh_func_back_color, width: 15}
+      - {click: z, long_click: '\', swipe_up: '\', label_symbol: '、', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: x, long_click: '/', swipe_up: '/', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: c, long_click: '-', swipe_up: '-', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: v, long_click: _, swipe_up: _, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: b, long_click: ':', swipe_up: ':', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: n, long_click: ';', swipe_up: ';', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: m, long_click: '?', swipe_up: '?', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: zrm_backspace, key_text_size: 22, key_back_color: zh_func_back_color, width: 15}
+      - {click: zrm_number, composing: zrm_number_zh, key_back_color: zh_func_back_color, width: 15}
+      - {click: ',', key_text_size: 22, label: '，', key_back_color: zh_key_back_color, width: 10}
+      - {click: zrm_space_zh, swipe_left: Left, swipe_right: Right, key_text_size: 18, key_back_color: zh_key_back_color, width: 50}
+      - {click: '.', key_text_size: 22, label: '。', key_back_color: zh_key_back_color, width: 10}
+      - {click: Return, composing: zrm_return_raw, width: 15, key_back_color: zh_accent_color, key_text_color: accent_text_color}
+      - {click: zrm_to_en, composing: zrm_to_en_zh, height: 44, width: 14, key_back_color: zh_bar_back_color, key_text_color: zh_bar_text_color, key_text_size: 15}
+      - {click: zrm_trad, width: 11, key_back_color: zh_bar_back_color, key_text_color: zh_bar_text_color, key_text_size: 15}
+      - {width: 50}
+      - {click: zrm_symbols, composing: zrm_symbols_zh, width: 12.5, key_back_color: zh_bar_back_color, key_text_color: zh_bar_text_color, key_text_size: 15}
+      - {click: zrm_emoji, composing: zrm_emoji_zh, width: 12.5, key_back_color: zh_bar_back_color, key_text_color: zh_bar_text_color, key_text_size: 15}
+  zrm_en:
+    name: 英文
+    author: Hanson Hu
+    ascii_mode: 0
+    reset_ascii_mode: true
+    label_transform: none
+    lock: true
+    width: 10
+    height: 50
+    keyboard_height: 270
+    keyboard_height_land: 190
+    horizontal_gap: 6
+    vertical_gap: 8
+    round_corner: 9
+    keys:
+      - {click: q, long_click: '1', swipe_up: '1', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: w, long_click: '2', swipe_up: '2', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: e, long_click: '3', swipe_up: '3', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: r, long_click: '4', swipe_up: '4', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: t, long_click: '5', swipe_up: '5', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: y, long_click: '6', swipe_up: '6', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: u, long_click: '7', swipe_up: '7', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: i, long_click: '8', swipe_up: '8', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: o, long_click: '9', swipe_up: '9', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: p, long_click: '0', swipe_up: '0', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {width: 5}
+      - {click: a, long_click: '~', swipe_up: '~', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: s, long_click: '@', swipe_up: '@', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: d, long_click: '#', swipe_up: '#', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: f, long_click: '!', swipe_up: '!', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: g, long_click: '%', swipe_up: '%', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: h, long_click: '&', swipe_up: '&', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: j, long_click: '*', swipe_up: '*', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: k, long_click: '(', swipe_up: '(', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: l, long_click: ')', swipe_up: ')', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {width: 5}
+      - {click: zrm_shift_en, key_text_size: 22, key_back_color: en_func_back_color, width: 15}
+      - {click: z, long_click: '''', swipe_up: '''', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: x, long_click: '/', swipe_up: '/', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: c, long_click: '-', swipe_up: '-', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: v, long_click: _, swipe_up: _, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: b, long_click: ':', swipe_up: ':', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: n, long_click: ';', swipe_up: ';', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: m, long_click: '?', swipe_up: '?', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: zrm_backspace, key_text_size: 22, key_back_color: en_func_back_color, width: 15}
+      - {click: zrm_number, composing: zrm_number_en, key_back_color: en_func_back_color, width: 15}
+      - {click: ',', key_text_size: 22, key_back_color: en_key_back_color, width: 10}
+      - {click: zrm_space_en, swipe_left: Left, swipe_right: Right, key_text_size: 18, key_back_color: en_key_back_color, width: 50}
+      - {click: '.', key_text_size: 22, key_back_color: en_key_back_color, width: 10}
+      - {click: Return, composing: zrm_return_raw, width: 15, key_back_color: en_accent_color, key_text_color: accent_text_color}
+      - {click: zrm_to_zh, composing: zrm_to_zh_en, height: 44, width: 14, key_back_color: en_bar_back_color, key_text_color: en_bar_text_color, key_text_size: 15}
+      - {click: zrm_en_raw, width: 11, key_back_color: en_bar_back_color, key_text_color: en_bar_text_color, key_text_size: 15}
+      - {width: 50}
+      - {click: zrm_symbols_ascii, composing: zrm_symbols_en, width: 12.5, key_back_color: en_bar_back_color, key_text_color: en_bar_text_color, key_text_size: 15}
+      - {click: zrm_emoji, composing: zrm_emoji_en, width: 12.5, key_back_color: en_bar_back_color, key_text_color: en_bar_text_color, key_text_size: 15}
+  zrm_number:
+    name: 数字
+    author: Hanson Hu
+    ascii_mode: 1
+    reset_ascii_mode: true
+    width: 10
+    height: 50
+    keyboard_height: 270
+    keyboard_height_land: 190
+    horizontal_gap: 6
+    vertical_gap: 8
+    round_corner: 9
+    keys:
+      - {click: '+', long_click: '=', swipe_up: '=', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 15}
+      - {click: '1', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 23}
+      - {click: '2', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 23}
+      - {click: '3', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 23}
+      - {click: ',', long_click: '@', swipe_up: '@', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 16}
+      - {click: '-', long_click: _, swipe_up: _, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 15}
+      - {click: '4', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 23}
+      - {click: '5', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 23}
+      - {click: '6', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 23}
+      - {click: ':', long_click: ';', swipe_up: ';', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 16}
+      - {click: '*', long_click: '%', swipe_up: '%', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 15}
+      - {click: '7', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 23}
+      - {click: '8', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 23}
+      - {click: '9', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 23}
+      - {click: zrm_backspace, key_text_size: 22, width: 16}
+      - {click: '/', long_click: '\', swipe_up: '\', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 15}
+      - {click: zrm_space_num, key_text_size: 18, key_back_color: zh_key_back_color, width: 23}
+      - {click: '0', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 23}
+      - {click: '.', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 23}
+      - {click: Return, key_back_color: zh_accent_color, key_text_color: accent_text_color, width: 16}
+      - {click: Keyboard_default, height: 44, width: 25, key_back_color: zh_bar_back_color, key_text_color: zh_bar_text_color, key_text_size: 15}
+      - {width: 50}
+      - {click: zrm_symbols_ascii, width: 12.5, key_back_color: zh_bar_back_color, key_text_color: zh_bar_text_color, key_text_size: 15}
+      - {click: zrm_emoji, width: 12.5, key_back_color: zh_bar_back_color, key_text_color: zh_bar_text_color, key_text_size: 15}

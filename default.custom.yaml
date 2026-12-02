@@ -1,0 +1,5 @@
+# 方案列表需包含 zrm、zrm_en；中/英键在两者间直接切换，列表中可以有其他方案。
+patch:
+  schema_list:
+    - {schema: zrm}
+    - {schema: zrm_en}

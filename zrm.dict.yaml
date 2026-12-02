@@ -1,0 +1,17 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# 自然码双拼主词库：导入以下词库，重复词条以排在前面的为准。
+
+---
+name: zrm
+version: "1.0"
+sort: by_weight
+import_tables:
+  - zrm_user          # 用户词库 zrm_user.dict.yaml
+  - cn_dicts/8105     # 字表
+  - cn_dicts/base     # 基础词库
+  - cn_dicts/ext      # 扩展词库
+  - cn_dicts/tencent  # 腾讯词向量
+  - cn_dicts/others   # 杂项
+...

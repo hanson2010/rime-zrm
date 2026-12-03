@@ -24,11 +24,19 @@ def key(**kw):
     return "      - {" + ", ".join(parts) + "}\n"
 
 
-def letter(ch, sym, mode, sym_label=None):
+def letter(ch, sym, mode, sym_label=None, width=None):
     extra = {"label_symbol": sym_label} if sym_label else {}
+    if width:
+        extra["width"] = width
     return key(click=ch, long_click=sym, swipe_up=sym, **extra,
                key_back_color=f"{mode}_key_back_color", key_text_size=KEY,
                key_text_offset_y=TEXT_DOWN)
+
+
+# 第三行：⇧ 和 ⌫ 各 12.5，7 个字母平分其余宽度（比其他行的字母略宽，减少误触）
+ROW3_SIDE = 12.5
+ROW3_LETTER = round((100 - 2 * ROW3_SIDE) / 7, 3)
+ROW2_SPACER = round((100 - 9 * ROW3_LETTER) / 2, 3)
 
 
 KEY = 22  # 单字符键（字母、数字、标点、⇧、⌫）字号
@@ -59,25 +67,39 @@ def main_keyboard(name, title, mode, transform, z_sym, z_label, mode_key, mode_h
     lock: true
 @@GEO@@    keys:
 """
+    # 第一行长按数字用 zrm_digit_N（text 动作）：锁定大写时提示不变成 !@#…，长按也不会输入 Shift+数字
     for ch, s in zip("qwertyuiop", "1234567890"):
-        out += letter(ch, s, mode)
-    out += "      - {width: 5}\n"
-    for ch, s in zip("asdfghjkl", "~@#!%&*()"):
-        out += letter(ch, s, mode)
-    out += "      - {width: 5}\n"
-    out += key(click=shift, key_text_size=KEY, key_back_color=f"{mode}_func_back_color", width=15)
-    out += letter("z", z_sym, mode, z_label)
-    for ch, s in zip("xcvbnm", "/-_:;?"):
-        out += letter(ch, s, mode)
-    out += key(click="zrm_backspace", key_text_size=KEY, key_back_color=f"{mode}_func_back_color", width=15)
-    out += key(click=num_key, composing=num_c, key_back_color=f"{mode}_func_back_color", width=15)
+        out += letter(ch, f"zrm_digit_{s}", mode)
+    # 第二行字母与第三行同宽，两端留出余下的宽度
+    out += f"      - {{width: {ROW2_SPACER}}}\n"
+    # 中文键盘上长按输出与按键不同的字符（见 zrm.schema.yaml 的 punctuator），键上提示显示实际输出
+    # 中文键盘：A X C V 为编辑功能（同 Ctrl 快捷键）；第二行 S–G 句中/句末标点，H–L 成对标点；
+    # 第三行 B–M 连接号（U+2013）、破折号、间隔号。“” 和「」各占一键，交替输出前后两半。
+    if mode == "zh":
+        row2, row3 = ["zrm_select_all", ":", ";", "!", "?", '"', "[", "(", ")"], \
+                     ["zrm_cut", "zrm_copy", "zrm_paste", "^", "_", "*"]
+        sym_labels = {"s": "：", "d": "；", "f": "！", "g": "？", "h": "“”", "j": "「」",
+                      "k": "（", "l": "）", "b": "–", "n": "——", "m": "·"}
+    else:
+        # 按电脑键盘数字行上档字符的顺序（省略 $ ^）
+        row2, row3, sym_labels = list("~!@#%&*()"), list("/-_:;?"), {}
+    for ch, s in zip("asdfghjkl", row2):
+        out += letter(ch, s, mode, sym_labels.get(ch), ROW3_LETTER)
+    out += f"      - {{width: {ROW2_SPACER}}}\n"
+    out += key(click=shift, key_text_size=KEY, key_back_color=f"{mode}_func_back_color", width=ROW3_SIDE)
+    out += letter("z", z_sym, mode, z_label, ROW3_LETTER)
+    for ch, s in zip("xcvbnm", row3):
+        out += letter(ch, s, mode, sym_labels.get(ch), ROW3_LETTER)
+    out += key(click="zrm_backspace", key_text_size=KEY, key_back_color=f"{mode}_func_back_color", width=ROW3_SIDE)
+    # 第四行与第三行对齐：123 在 ⇧ 下、逗号在 Z 下、空格在 X–N 下、句号在 M 下、回车在 ⌫ 下
+    out += key(click=num_key, composing=num_c, key_text_size=FUNC, key_back_color=f"{mode}_func_back_color", width=ROW3_SIDE)
     out += key(click=",", key_text_size=KEY, **({"label": comma} if comma != "," else {}),
-               key_back_color=f"{mode}_key_back_color", width=10)
+               key_back_color=f"{mode}_key_back_color", width=ROW3_LETTER)
     out += key(click=space, swipe_left="Left", swipe_right="Right",
-               key_text_size=FUNC, key_back_color=f"{mode}_key_back_color", width=50)
+               key_text_size=FUNC, key_back_color=f"{mode}_key_back_color", width=round(5 * ROW3_LETTER, 3))
     out += key(click=".", key_text_size=KEY, **({"label": period} if period != "." else {}),
-               key_back_color=f"{mode}_key_back_color", width=10)
-    out += key(click="Return", composing="zrm_return_raw", width=15,
+               key_back_color=f"{mode}_key_back_color", width=ROW3_LETTER)
+    out += key(click="Return", composing="zrm_return_raw", key_text_size=FUNC, width=ROW3_SIDE,
                key_back_color=f"{mode}_accent_color", key_text_color="accent_text_color")
     # 底部切换行：较矮（行高由首键决定）、用当前键盘强调色的浅色底。
     # 只用两角：左角（123、逗号下方）为中/英切换和简繁或单词/字母，右角（句号、回车下方）为符号面板和表情；
@@ -117,14 +139,14 @@ def number_keyboard():
         elif r[0] == "zrm_space_num":
             out += key(click="zrm_space_num", key_text_size=FUNC, key_back_color=c, width=w)
         elif r[0] == "Return":
-            out += key(click="Return", key_back_color="zh_accent_color",
+            out += key(click="Return", key_text_size=FUNC, key_back_color="zh_accent_color",
                        key_text_color="accent_text_color", width=w)
         elif len(r) == 2:
             out += key(click=r[0], long_click=r[1], swipe_up=r[1], key_back_color=c, key_text_size=KEY,
                        key_text_offset_y=TEXT_DOWN, width=w)
         else:
             out += key(click=r[0], key_back_color=c, key_text_size=KEY, key_text_offset_y=TEXT_DOWN, width=w)
-    # 底部行：左角「返回」（与「中→英」同位，都是离开当前模式），右角「符」「表情」（与中英文键盘相同）
+    # 底部行：左角「返回」（与「中」「英」键同位，都是离开当前模式），右角「符」「表情」（与中英文键盘相同）
     bar = {"key_back_color": "zh_bar_back_color", "key_text_color": "zh_bar_text_color",
            "key_text_size": BAR}
     out += key(click="Keyboard_default", height=BAR_HEIGHT, width=25, **bar)
@@ -163,13 +185,13 @@ LIGHT = [
     ("hilited_text_color", "0x0e7490"),
     ("hilited_back_color", "0xeef3f8"),
     ("# 键盘", None),
-    ("keyboard_back_color", "0xdde5ee"),
+    ("keyboard_back_color", "0xd9e6e8"),      # 中文配色：青灰（英文配色见 EN_LIGHT）
     ("key_back_color", "0xf8fbfd"),
     ("key_text_color", "0x1e293b"),
-    ("key_symbol_color", "0x66768a"),
+    ("key_symbol_color", "0x5b7a80"),         # 长按提示
     ("hilited_key_back_color", "0xc5d1de"),
     ("hilited_key_text_color", "0x1e293b"),
-    ("hilited_key_symbol_color", "0x66768a"),
+    ("hilited_key_symbol_color", "0x5b7a80"),
     ("off_key_back_color", "0xc9d4e0"),
     ("off_key_text_color", "0x1e293b"),
     ("hilited_off_key_back_color", "0xf8fbfd"),
@@ -182,11 +204,11 @@ LIGHT = [
     ("preview_text_color", "0x1e293b"),
     ("shadow_color", "0x000000"),
     ("# 各键盘的按键底色与强调色（回车键）", None),
-    ("zh_key_back_color", "0xf8fbfd"),
+    ("zh_key_back_color", "0xf5fbfb"),       # 淡薄荷色
     ("zh_accent_color", "0x0f7f8f"),
     ("en_key_back_color", "0xf6f9fe"),
     ("en_func_back_color", "0xc6d5ee"),      # 英文键盘的 ⇧、⌫、123
-    ("zh_func_back_color", "0xc9d4e0"),      # 中文键盘的 ⇧、⌫、123（同 off_key_back_color）
+    ("zh_func_back_color", "0xc8dfe2"),      # 中文键盘的 ⇧、⌫、123：青灰
     ("en_accent_color", "0x2f6fd1"),
     ("# 底部切换行：当前键盘强调色的浅色底", None),
     ("zh_bar_back_color", "0xd4ecef"),
@@ -214,13 +236,13 @@ DARK = [
     ("hilited_text_color", "0x5fd4e0"),
     ("hilited_back_color", "0x111a24"),
     ("# 键盘", None),
-    ("keyboard_back_color", "0x0c131b"),
+    ("keyboard_back_color", "0x0b1619"),
     ("key_back_color", "0x1f2b38"),
     ("key_text_color", "0xe2e8f0"),
-    ("key_symbol_color", "0x9fb0c3"),
+    ("key_symbol_color", "0x93b9bf"),
     ("hilited_key_back_color", "0x2d3d4e"),
     ("hilited_key_text_color", "0xe2e8f0"),
-    ("hilited_key_symbol_color", "0x9fb0c3"),
+    ("hilited_key_symbol_color", "0x93b9bf"),
     ("off_key_back_color", "0x16212c"),
     ("off_key_text_color", "0xe2e8f0"),
     ("hilited_off_key_back_color", "0x1f2b38"),
@@ -233,11 +255,11 @@ DARK = [
     ("preview_text_color", "0xe2e8f0"),
     ("shadow_color", "0x000000"),
     ("# 各键盘的按键底色与强调色（回车键）", None),
-    ("zh_key_back_color", "0x1f2b38"),
+    ("zh_key_back_color", "0x1c2d33"),
     ("zh_accent_color", "0x1395a6"),
     ("en_key_back_color", "0x1e2a3d"),
     ("en_func_back_color", "0x1a2a44"),      # 英文键盘的 ⇧、⌫、123
-    ("zh_func_back_color", "0x16212c"),      # 中文键盘的 ⇧、⌫、123（同 off_key_back_color）
+    ("zh_func_back_color", "0x15303a"),      # 中文键盘的 ⇧、⌫、123
     ("en_accent_color", "0x3b7be0"),
     ("zh_bar_back_color", "0x143840"),
     ("zh_bar_text_color", "0x7fd8e2"),
@@ -245,6 +267,46 @@ DARK = [
     ("en_bar_text_color", "0x93b8f5"),
     ("accent_text_color", "0xffffff"),
 ]
+
+# 英文配色：候选栏、键盘底色和长按提示为与英文键盘相同的蓝色系（其余颜色同中文配色）
+EN_LIGHT = {
+    "back_color": "0xeaf0fa",
+    "border_color": "0xeaf0fa",
+    "candidate_separator_color": "0xd3dff2",
+    "hilited_candidate_back_color": "0xd8e4f7",
+    "hilited_candidate_text_color": "0x234f97",
+    "hilited_comment_text_color": "0x234f97",
+    "hilited_label_color": "0x234f97",
+    "hilited_candidate_button_color": "0xd3dff2",
+    "text_back_color": "0xf6f9fe",
+    "hilited_text_color": "0x234f97",
+    "hilited_back_color": "0xeaf0fa",
+    "keyboard_back_color": "0xdae3f0",
+    "key_symbol_color": "0x5f7394",
+    "hilited_key_symbol_color": "0x5f7394",
+}
+EN_DARK = {
+    "back_color": "0x101a2a",
+    "border_color": "0x101a2a",
+    "candidate_separator_color": "0x1f2e45",
+    "hilited_candidate_back_color": "0x1a2c48",
+    "hilited_candidate_text_color": "0x93b8f5",
+    "hilited_comment_text_color": "0x93b8f5",
+    "hilited_label_color": "0x93b8f5",
+    "hilited_candidate_button_color": "0x1f2e45",
+    "text_back_color": "0x1e2a3d",
+    "hilited_text_color": "0x93b8f5",
+    "hilited_back_color": "0x101a2a",
+    "keyboard_back_color": "0x0b1320",
+    "key_symbol_color": "0x9fb2cf",
+    "hilited_key_symbol_color": "0x9fb2cf",
+}
+
+
+def with_overrides(base, overrides):
+    assert set(overrides) <= {k for k, _ in base}, set(overrides) - {k for k, _ in base}
+    return [(k, overrides.get(k, v)) for k, v in base]
+
 
 HEADER = f"""# Trime theme
 # encoding: utf-8
@@ -276,7 +338,7 @@ style:
   hanb_font: {FONT}
   # 字号与尺寸
   # 按键字号：单字符键 22（在各键上单独设置），文字标签（「123」「回车」「自然码」等）18。
-  key_text_size: 18          # 默认字号；也用于符号面板的符号和底部按键，与空格键相同
+  key_text_size: 24          # 符号面板的符号和底部按键的字号（同文据此决定符号格的高度）；键盘上的键都单独设置字号
   key_long_text_size: 18     # 多字标签
   symbol_text_size: 14       # 键上方的长按符号
   label_text_size: 14        # 候选序号
@@ -295,7 +357,8 @@ style:
     send: 发送
     default: 换行
 
-# 候选栏空闲时的按钮：左侧「设置」，右侧依次为收起键盘、剪贴板、表情
+# 候选栏空闲时的按钮：左侧「设置」；右侧从右往左依次为收起键盘、剪贴板、表情、光标右移、光标左移
+# （长按光标键到行尾、行首）。第一个按钮固定在最右端、输入中也显示，其余按钮从右往左排列。
 tool_bar:
   button_font: {FONT}
   primary_button:
@@ -313,6 +376,14 @@ tool_bar:
     - foreground:
         style: "ic@emoticon"
       action: zrm_emoji
+    - foreground:
+        style: "ic@chevron_right"
+      action: Right
+      long_press_action: End
+    - foreground:
+        style: "ic@chevron_left"
+      action: Left
+      long_press_action: Home
 
 preset_color_schemes:
 """
@@ -320,12 +391,12 @@ preset_color_schemes:
 LIQUID = r"""
 # 符号面板（也是表情、剪贴板面板）：上方为分类标签，底部为返回、空格、退格、回车
 liquid_keyboard:
-  single_width: 33
-  key_height: 44
+  single_width: 39           # 加上两侧各 2 的间距为 43：宽 393dp 的屏幕每行 9 个，基本占满
+  key_height: 44             # 同文不使用此值：符号格高度由字号决定
   margin_x: 2
   fixed_key_bar:
     position: bottom
-    keys: [liquid_keyboard_exit, space1, BackSpace, Return2]
+    keys: [zrm_liquid_exit, zrm_liquid_space, zrm_liquid_backspace, zrm_liquid_return]
   keyboards: [history, zrm_cn, zrm_ascii, zrm_math, zrm_unit, zrm_list, zrm_shape, emoji, yanwenzi]
   history:
     name: 常用
@@ -363,31 +434,52 @@ liquid_keyboard:
 
 KEYS = """
 preset_keys:
+  # 符号面板底部的按键：字号与符号相同（同文不能单独设置），用单个符号作标签以显得较小。
+  # 按键宽度随标签：两侧各加一个全角空格 U+3000，使按键加宽且宽度相近（只差符号本身的宽度）。
+  # ⌨（U+2328）后加 U+FE0E，要求显示为文字符号而不是彩色表情
+  zrm_liquid_exit: {label: "\\u3000\\u2328\\uFE0E\\u3000", send: FUNCTION, command: liquid_keyboard, option: "-1"}   # 返回键盘
+  zrm_liquid_space: {label: "\\u3000\\u2423\\u3000", repeatable: false, functional: false, send: space}             # ␣
+  zrm_liquid_backspace: {label: "\\u3000\\u232B\\u3000", repeatable: true, send: BackSpace}                         # ⌫
+  zrm_liquid_return: {label: "\\u3000\\u23CE\\u3000", send: Return}                                                 # ⏎
   zrm_shift: {label: "⇧", send: Shift_L, shift_lock: click}      # 中文键盘：单击锁定大写，再按解除
   zrm_shift_en: {label: "⇧", send: Shift_L, shift_lock: long}    # 英文键盘：单击只大写下一个字母，长按锁定
   zrm_backspace: {label: "⌫", repeatable: true, send: BackSpace}
   zrm_space_zh: {label: 自然码, repeatable: false, functional: false, send: space}
-  zrm_space_en: {label: 英文, repeatable: false, functional: false, send: space}
+  zrm_space_en: {label: English, repeatable: false, functional: false, send: space}
   zrm_space_num: {label: 空格, repeatable: false, functional: false, send: space}
   zrm_return_raw: {label: 回车, send: Return}
-  zrm_to_en: {label: 中→英, send: Control+Shift+F12}   # 切换到方案 zrm_en
-  zrm_to_zh: {label: 英→中, send: Control+Shift+F12}   # 切换到方案 zrm
-  zrm_trad: {toggle: traditionalization, send: SWITCH_CHARSET, states: [ 简, 繁 ]}   # 显示当前状态，单击切换
-  zrm_en_raw: {toggle: en_raw, send: SWITCH_CHARSET, states: [ 单词, 字母 ]}
+  # 中文键盘长按的编辑功能（同文自带的同名功能为繁体标签）
+  zrm_select_all: {label: 全选, send: Control+a}
+  zrm_cut: {label: 剪切, send: Control+x}
+  zrm_copy: {label: 复制, send: Control+c}
+  zrm_paste: {label: 粘贴, send: Control+v}
+  # 字母键第一行的长按数字：text 动作不带 Shift，标签固定
+""" + "".join(f'  zrm_digit_{d}: {{label: "{d}", text: "{d}"}}\n' for d in "1234567890") + """
+  # 切换方案（zrm ↔ zrm_en），同时把配色切换为对应的中文或英文配色（候选栏颜色不同）
+  zrm_to_en: {label: 中, text: "{Control+Shift+F12}{zrm_color_en}"}
+  zrm_to_zh: {label: 英, text: "{Control+Shift+F12}{zrm_color_zh}"}
+  zrm_color_en: {send: FUNCTION, command: set_color_scheme, option: zrm_en}
+  zrm_color_zh: {send: FUNCTION, command: set_color_scheme, option: default}
+  zrm_trad: {toggle: traditionalization, send: SWITCH_CHARSET, states: [ 简, 繁 ], sticky: true}   # 显示当前状态，单击切换
+  # sticky：每次单击切换按键的激活颜色（繁、字母时为橙色）；同文只记录点击次数，不读取选项本身
+  zrm_en_raw: {toggle: en_raw, send: SWITCH_CHARSET, states: [ 单词, 字母 ], sticky: true}
   zrm_number: {label: "123", send: Eisu_toggle, select: zrm_number}
   # 符号面板：option 为要打开的分类名称
   zrm_symbols: {label: 符, send: FUNCTION, command: liquid_keyboard, option: 中文}
   zrm_symbols_ascii: {label: 符, send: FUNCTION, command: liquid_keyboard, option: 英文}
   zrm_emoji: {label: 表情, send: FUNCTION, command: liquid_keyboard, option: 表情}
-  # 输入中途切换到数字键盘、符号面板、表情时先上屏：中文上屏首选，英文上屏原始字母
+  # 输入中途按键时先上屏：中文上屏首选，英文上屏原始字母
+  # 123 上屏后切换到数字键盘（text 序列中切换键盘是安全的）
   zrm_number_zh: {label: "123", text: "{space}{zrm_number}"}
-  zrm_symbols_zh: {label: 符, text: "{space}{zrm_symbols}"}
   zrm_number_en: {label: "123", text: "{Return}{zrm_number}"}
-  zrm_symbols_en: {label: 符, text: "{Return}{zrm_symbols_ascii}"}
-  zrm_emoji_zh: {label: 表情, text: "{space}{zrm_emoji}"}
-  zrm_emoji_en: {label: 表情, text: "{Return}{zrm_emoji}"}
-  zrm_to_en_zh: {label: 中→英, text: "{space}{zrm_to_en}"}
-  zrm_to_zh_en: {label: 英→中, text: "{Return}{zrm_to_zh}"}
+  # 符、表情只上屏，再按一次才打开面板：同文 3.3.13 在后台线程执行 text 序列中的各项，
+  # 在其中打开符号面板会崩溃（CalledFromWrongThreadException）
+  zrm_symbols_zh: {label: 符, send: space}
+  zrm_symbols_en: {label: 符, send: Return}
+  zrm_emoji_zh: {label: 表情, send: space}
+  zrm_emoji_en: {label: 表情, send: Return}
+  zrm_to_en_zh: {label: 中, text: "{space}{zrm_to_en}"}
+  zrm_to_zh_en: {label: 英, text: "{Return}{zrm_to_zh}"}
 
 # 键盘：zrm 中文，zrm_en 英文，zrm_number 数字（符号在符号面板 liquid_keyboard 中）
 preset_keyboards:
@@ -401,6 +493,11 @@ def main():
     out += scheme("default", "自然码／浅色", "dark_scheme", "zrm_dark", LIGHT)
     out += "\n"
     out += scheme("zrm_dark", "自然码／深色", "light_scheme", "default", DARK)
+    out += "\n"
+    # 英文配色：只有候选栏换成蓝色，由 中/英 键切换（见 KEYS 中的 zrm_color_*）
+    out += scheme("zrm_en", "自然码／浅色（英文）", "dark_scheme", "zrm_en_dark", with_overrides(LIGHT, EN_LIGHT))
+    out += "\n"
+    out += scheme("zrm_en_dark", "自然码／深色（英文）", "light_scheme", "zrm_en", with_overrides(DARK, EN_DARK))
     out += KEYS
     out += main_keyboard("zrm", "自然码双拼", "zh", "uppercase", "\\", "、", "zrm_to_en", "/英",
                          "zrm_trad", "，", "。", "zrm_number", "zrm_symbols",

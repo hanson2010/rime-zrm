@@ -28,7 +28,7 @@ style:
   hanb_font: LXGWWenKai-Medium.ttf
   # 字号与尺寸
   # 按键字号：单字符键 22（在各键上单独设置），文字标签（「123」「回车」「自然码」等）18。
-  key_text_size: 18          # 默认字号；也用于符号面板的符号和底部按键，与空格键相同
+  key_text_size: 24          # 符号面板的符号和底部按键的字号（同文据此决定符号格的高度）；键盘上的键都单独设置字号
   key_long_text_size: 18     # 多字标签
   symbol_text_size: 14       # 键上方的长按符号
   label_text_size: 14        # 候选序号
@@ -47,7 +47,8 @@ style:
     send: 发送
     default: 换行
 
-# 候选栏空闲时的按钮：左侧「设置」，右侧依次为收起键盘、剪贴板、表情
+# 候选栏空闲时的按钮：左侧「设置」；右侧从右往左依次为收起键盘、剪贴板、表情、光标右移、光标左移
+# （长按光标键到行尾、行首）。第一个按钮固定在最右端、输入中也显示，其余按钮从右往左排列。
 tool_bar:
   button_font: LXGWWenKai-Medium.ttf
   primary_button:
@@ -65,15 +66,23 @@ tool_bar:
     - foreground:
         style: "ic@emoticon"
       action: zrm_emoji
+    - foreground:
+        style: "ic@chevron_right"
+      action: Right
+      long_press_action: End
+    - foreground:
+        style: "ic@chevron_left"
+      action: Left
+      long_press_action: Home
 
 # 符号面板（也是表情、剪贴板面板）：上方为分类标签，底部为返回、空格、退格、回车
 liquid_keyboard:
-  single_width: 33
-  key_height: 44
+  single_width: 39           # 加上两侧各 2 的间距为 43：宽 393dp 的屏幕每行 9 个，基本占满
+  key_height: 44             # 同文不使用此值：符号格高度由字号决定
   margin_x: 2
   fixed_key_bar:
     position: bottom
-    keys: [liquid_keyboard_exit, space1, BackSpace, Return2]
+    keys: [zrm_liquid_exit, zrm_liquid_space, zrm_liquid_backspace, zrm_liquid_return]
   keyboards: [history, zrm_cn, zrm_ascii, zrm_math, zrm_unit, zrm_list, zrm_shape, emoji, yanwenzi]
   history:
     name: 常用
@@ -128,13 +137,13 @@ preset_color_schemes:
     hilited_text_color: 0x0e7490
     hilited_back_color: 0xeef3f8
     # 键盘
-    keyboard_back_color: 0xdde5ee
+    keyboard_back_color: 0xd9e6e8
     key_back_color: 0xf8fbfd
     key_text_color: 0x1e293b
-    key_symbol_color: 0x66768a
+    key_symbol_color: 0x5b7a80
     hilited_key_back_color: 0xc5d1de
     hilited_key_text_color: 0x1e293b
-    hilited_key_symbol_color: 0x66768a
+    hilited_key_symbol_color: 0x5b7a80
     off_key_back_color: 0xc9d4e0
     off_key_text_color: 0x1e293b
     hilited_off_key_back_color: 0xf8fbfd
@@ -147,11 +156,11 @@ preset_color_schemes:
     preview_text_color: 0x1e293b
     shadow_color: 0x000000
     # 各键盘的按键底色与强调色（回车键）
-    zh_key_back_color: 0xf8fbfd
+    zh_key_back_color: 0xf5fbfb
     zh_accent_color: 0x0f7f8f
     en_key_back_color: 0xf6f9fe
     en_func_back_color: 0xc6d5ee
-    zh_func_back_color: 0xc9d4e0
+    zh_func_back_color: 0xc8dfe2
     en_accent_color: 0x2f6fd1
     # 底部切换行：当前键盘强调色的浅色底
     zh_bar_back_color: 0xd4ecef
@@ -180,13 +189,13 @@ preset_color_schemes:
     hilited_text_color: 0x5fd4e0
     hilited_back_color: 0x111a24
     # 键盘
-    keyboard_back_color: 0x0c131b
+    keyboard_back_color: 0x0b1619
     key_back_color: 0x1f2b38
     key_text_color: 0xe2e8f0
-    key_symbol_color: 0x9fb0c3
+    key_symbol_color: 0x93b9bf
     hilited_key_back_color: 0x2d3d4e
     hilited_key_text_color: 0xe2e8f0
-    hilited_key_symbol_color: 0x9fb0c3
+    hilited_key_symbol_color: 0x93b9bf
     off_key_back_color: 0x16212c
     off_key_text_color: 0xe2e8f0
     hilited_off_key_back_color: 0x1f2b38
@@ -199,11 +208,114 @@ preset_color_schemes:
     preview_text_color: 0xe2e8f0
     shadow_color: 0x000000
     # 各键盘的按键底色与强调色（回车键）
-    zh_key_back_color: 0x1f2b38
+    zh_key_back_color: 0x1c2d33
     zh_accent_color: 0x1395a6
     en_key_back_color: 0x1e2a3d
     en_func_back_color: 0x1a2a44
-    zh_func_back_color: 0x16212c
+    zh_func_back_color: 0x15303a
+    en_accent_color: 0x3b7be0
+    zh_bar_back_color: 0x143840
+    zh_bar_text_color: 0x7fd8e2
+    en_bar_back_color: 0x1a2c48
+    en_bar_text_color: 0x93b8f5
+    accent_text_color: 0xffffff
+
+  zrm_en:
+    name: 自然码／浅色（英文）
+    dark_scheme: zrm_en_dark
+    # 候选栏
+    back_color: 0xeaf0fa
+    border_color: 0xeaf0fa
+    candidate_text_color: 0x1e293b
+    comment_text_color: 0x64748b
+    label_color: 0x64748b
+    candidate_separator_color: 0xd3dff2
+    hilited_candidate_back_color: 0xd8e4f7
+    hilited_candidate_text_color: 0x234f97
+    hilited_comment_text_color: 0x234f97
+    hilited_label_color: 0x234f97
+    hilited_candidate_button_color: 0xd3dff2
+    text_color: 0x1e293b
+    text_back_color: 0xf6f9fe
+    hilited_text_color: 0x234f97
+    hilited_back_color: 0xeaf0fa
+    # 键盘
+    keyboard_back_color: 0xdae3f0
+    key_back_color: 0xf8fbfd
+    key_text_color: 0x1e293b
+    key_symbol_color: 0x5f7394
+    hilited_key_back_color: 0xc5d1de
+    hilited_key_text_color: 0x1e293b
+    hilited_key_symbol_color: 0x5f7394
+    off_key_back_color: 0xc9d4e0
+    off_key_text_color: 0x1e293b
+    hilited_off_key_back_color: 0xf8fbfd
+    hilited_off_key_text_color: 0x1e293b
+    on_key_back_color: 0xbf5c0f
+    on_key_text_color: 0xffffff
+    hilited_on_key_back_color: 0x9a4a0c
+    hilited_on_key_text_color: 0xffffff
+    preview_back_color: 0xf8fbfd
+    preview_text_color: 0x1e293b
+    shadow_color: 0x000000
+    # 各键盘的按键底色与强调色（回车键）
+    zh_key_back_color: 0xf5fbfb
+    zh_accent_color: 0x0f7f8f
+    en_key_back_color: 0xf6f9fe
+    en_func_back_color: 0xc6d5ee
+    zh_func_back_color: 0xc8dfe2
+    en_accent_color: 0x2f6fd1
+    # 底部切换行：当前键盘强调色的浅色底
+    zh_bar_back_color: 0xd4ecef
+    zh_bar_text_color: 0x0b5d69
+    en_bar_back_color: 0xd8e4f7
+    en_bar_text_color: 0x234f97
+    accent_text_color: 0xffffff
+
+  zrm_en_dark:
+    name: 自然码／深色（英文）
+    light_scheme: zrm_en
+    # 候选栏
+    back_color: 0x101a2a
+    border_color: 0x101a2a
+    candidate_text_color: 0xe2e8f0
+    comment_text_color: 0x8193a7
+    label_color: 0x8193a7
+    candidate_separator_color: 0x1f2e45
+    hilited_candidate_back_color: 0x1a2c48
+    hilited_candidate_text_color: 0x93b8f5
+    hilited_comment_text_color: 0x93b8f5
+    hilited_label_color: 0x93b8f5
+    hilited_candidate_button_color: 0x1f2e45
+    text_color: 0xe2e8f0
+    text_back_color: 0x1e2a3d
+    hilited_text_color: 0x93b8f5
+    hilited_back_color: 0x101a2a
+    # 键盘
+    keyboard_back_color: 0x0b1320
+    key_back_color: 0x1f2b38
+    key_text_color: 0xe2e8f0
+    key_symbol_color: 0x9fb2cf
+    hilited_key_back_color: 0x2d3d4e
+    hilited_key_text_color: 0xe2e8f0
+    hilited_key_symbol_color: 0x9fb2cf
+    off_key_back_color: 0x16212c
+    off_key_text_color: 0xe2e8f0
+    hilited_off_key_back_color: 0x1f2b38
+    hilited_off_key_text_color: 0xe2e8f0
+    on_key_back_color: 0xe08a2e
+    on_key_text_color: 0x0c131b
+    hilited_on_key_back_color: 0xc27420
+    hilited_on_key_text_color: 0x0c131b
+    preview_back_color: 0x2d3d4e
+    preview_text_color: 0xe2e8f0
+    shadow_color: 0x000000
+    # 各键盘的按键底色与强调色（回车键）
+    zh_key_back_color: 0x1c2d33
+    zh_accent_color: 0x1395a6
+    en_key_back_color: 0x1e2a3d
+    en_func_back_color: 0x1a2a44
+    zh_func_back_color: 0x15303a
     en_accent_color: 0x3b7be0
     zh_bar_back_color: 0x143840
     zh_bar_text_color: 0x7fd8e2
@@ -212,31 +324,62 @@ preset_color_schemes:
     accent_text_color: 0xffffff
 
 preset_keys:
+  # 符号面板底部的按键：字号与符号相同（同文不能单独设置），用单个符号作标签以显得较小。
+  # 按键宽度随标签：两侧各加一个全角空格 U+3000，使按键加宽且宽度相近（只差符号本身的宽度）。
+  # ⌨（U+2328）后加 U+FE0E，要求显示为文字符号而不是彩色表情
+  zrm_liquid_exit: {label: "\u3000\u2328\uFE0E\u3000", send: FUNCTION, command: liquid_keyboard, option: "-1"}   # 返回键盘
+  zrm_liquid_space: {label: "\u3000\u2423\u3000", repeatable: false, functional: false, send: space}             # ␣
+  zrm_liquid_backspace: {label: "\u3000\u232B\u3000", repeatable: true, send: BackSpace}                         # ⌫
+  zrm_liquid_return: {label: "\u3000\u23CE\u3000", send: Return}                                                 # ⏎
   zrm_shift: {label: "⇧", send: Shift_L, shift_lock: click}      # 中文键盘：单击锁定大写，再按解除
   zrm_shift_en: {label: "⇧", send: Shift_L, shift_lock: long}    # 英文键盘：单击只大写下一个字母，长按锁定
   zrm_backspace: {label: "⌫", repeatable: true, send: BackSpace}
   zrm_space_zh: {label: 自然码, repeatable: false, functional: false, send: space}
-  zrm_space_en: {label: 英文, repeatable: false, functional: false, send: space}
+  zrm_space_en: {label: English, repeatable: false, functional: false, send: space}
   zrm_space_num: {label: 空格, repeatable: false, functional: false, send: space}
   zrm_return_raw: {label: 回车, send: Return}
-  zrm_to_en: {label: 中→英, send: Control+Shift+F12}   # 切换到方案 zrm_en
-  zrm_to_zh: {label: 英→中, send: Control+Shift+F12}   # 切换到方案 zrm
-  zrm_trad: {toggle: traditionalization, send: SWITCH_CHARSET, states: [ 简, 繁 ]}   # 显示当前状态，单击切换
-  zrm_en_raw: {toggle: en_raw, send: SWITCH_CHARSET, states: [ 单词, 字母 ]}
+  # 中文键盘长按的编辑功能（同文自带的同名功能为繁体标签）
+  zrm_select_all: {label: 全选, send: Control+a}
+  zrm_cut: {label: 剪切, send: Control+x}
+  zrm_copy: {label: 复制, send: Control+c}
+  zrm_paste: {label: 粘贴, send: Control+v}
+  # 字母键第一行的长按数字：text 动作不带 Shift，标签固定
+  zrm_digit_1: {label: "1", text: "1"}
+  zrm_digit_2: {label: "2", text: "2"}
+  zrm_digit_3: {label: "3", text: "3"}
+  zrm_digit_4: {label: "4", text: "4"}
+  zrm_digit_5: {label: "5", text: "5"}
+  zrm_digit_6: {label: "6", text: "6"}
+  zrm_digit_7: {label: "7", text: "7"}
+  zrm_digit_8: {label: "8", text: "8"}
+  zrm_digit_9: {label: "9", text: "9"}
+  zrm_digit_0: {label: "0", text: "0"}
+
+  # 切换方案（zrm ↔ zrm_en），同时把配色切换为对应的中文或英文配色（候选栏颜色不同）
+  zrm_to_en: {label: 中, text: "{Control+Shift+F12}{zrm_color_en}"}
+  zrm_to_zh: {label: 英, text: "{Control+Shift+F12}{zrm_color_zh}"}
+  zrm_color_en: {send: FUNCTION, command: set_color_scheme, option: zrm_en}
+  zrm_color_zh: {send: FUNCTION, command: set_color_scheme, option: default}
+  zrm_trad: {toggle: traditionalization, send: SWITCH_CHARSET, states: [ 简, 繁 ], sticky: true}   # 显示当前状态，单击切换
+  # sticky：每次单击切换按键的激活颜色（繁、字母时为橙色）；同文只记录点击次数，不读取选项本身
+  zrm_en_raw: {toggle: en_raw, send: SWITCH_CHARSET, states: [ 单词, 字母 ], sticky: true}
   zrm_number: {label: "123", send: Eisu_toggle, select: zrm_number}
   # 符号面板：option 为要打开的分类名称
   zrm_symbols: {label: 符, send: FUNCTION, command: liquid_keyboard, option: 中文}
   zrm_symbols_ascii: {label: 符, send: FUNCTION, command: liquid_keyboard, option: 英文}
   zrm_emoji: {label: 表情, send: FUNCTION, command: liquid_keyboard, option: 表情}
-  # 输入中途切换到数字键盘、符号面板、表情时先上屏：中文上屏首选，英文上屏原始字母
+  # 输入中途按键时先上屏：中文上屏首选，英文上屏原始字母
+  # 123 上屏后切换到数字键盘（text 序列中切换键盘是安全的）
   zrm_number_zh: {label: "123", text: "{space}{zrm_number}"}
-  zrm_symbols_zh: {label: 符, text: "{space}{zrm_symbols}"}
   zrm_number_en: {label: "123", text: "{Return}{zrm_number}"}
-  zrm_symbols_en: {label: 符, text: "{Return}{zrm_symbols_ascii}"}
-  zrm_emoji_zh: {label: 表情, text: "{space}{zrm_emoji}"}
-  zrm_emoji_en: {label: 表情, text: "{Return}{zrm_emoji}"}
-  zrm_to_en_zh: {label: 中→英, text: "{space}{zrm_to_en}"}
-  zrm_to_zh_en: {label: 英→中, text: "{Return}{zrm_to_zh}"}
+  # 符、表情只上屏，再按一次才打开面板：同文 3.3.13 在后台线程执行 text 序列中的各项，
+  # 在其中打开符号面板会崩溃（CalledFromWrongThreadException）
+  zrm_symbols_zh: {label: 符, send: space}
+  zrm_symbols_en: {label: 符, send: Return}
+  zrm_emoji_zh: {label: 表情, send: space}
+  zrm_emoji_en: {label: 表情, send: Return}
+  zrm_to_en_zh: {label: 中, text: "{space}{zrm_to_en}"}
+  zrm_to_zh_en: {label: 英, text: "{Return}{zrm_to_zh}"}
 
 # 键盘：zrm 中文，zrm_en 英文，zrm_number 数字（符号在符号面板 liquid_keyboard 中）
 preset_keyboards:
@@ -257,41 +400,41 @@ preset_keyboards:
     vertical_gap: 8
     round_corner: 9
     keys:
-      - {click: q, long_click: '1', swipe_up: '1', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: w, long_click: '2', swipe_up: '2', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: e, long_click: '3', swipe_up: '3', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: r, long_click: '4', swipe_up: '4', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: t, long_click: '5', swipe_up: '5', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: y, long_click: '6', swipe_up: '6', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: u, long_click: '7', swipe_up: '7', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: i, long_click: '8', swipe_up: '8', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: o, long_click: '9', swipe_up: '9', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: p, long_click: '0', swipe_up: '0', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {width: 5}
-      - {click: a, long_click: '~', swipe_up: '~', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: s, long_click: '@', swipe_up: '@', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: d, long_click: '#', swipe_up: '#', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: f, long_click: '!', swipe_up: '!', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: g, long_click: '%', swipe_up: '%', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: h, long_click: '&', swipe_up: '&', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: j, long_click: '*', swipe_up: '*', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: k, long_click: '(', swipe_up: '(', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: l, long_click: ')', swipe_up: ')', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {width: 5}
-      - {click: zrm_shift, key_text_size: 22, key_back_color: zh_func_back_color, width: 15}
-      - {click: z, long_click: '\', swipe_up: '\', label_symbol: '、', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: x, long_click: '/', swipe_up: '/', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: c, long_click: '-', swipe_up: '-', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: v, long_click: _, swipe_up: _, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: b, long_click: ':', swipe_up: ':', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: n, long_click: ';', swipe_up: ';', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: m, long_click: '?', swipe_up: '?', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: zrm_backspace, key_text_size: 22, key_back_color: zh_func_back_color, width: 15}
-      - {click: zrm_number, composing: zrm_number_zh, key_back_color: zh_func_back_color, width: 15}
-      - {click: ',', key_text_size: 22, label: '，', key_back_color: zh_key_back_color, width: 10}
-      - {click: zrm_space_zh, swipe_left: Left, swipe_right: Right, key_text_size: 18, key_back_color: zh_key_back_color, width: 50}
-      - {click: '.', key_text_size: 22, label: '。', key_back_color: zh_key_back_color, width: 10}
-      - {click: Return, composing: zrm_return_raw, width: 15, key_back_color: zh_accent_color, key_text_color: accent_text_color}
+      - {click: q, long_click: zrm_digit_1, swipe_up: zrm_digit_1, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: w, long_click: zrm_digit_2, swipe_up: zrm_digit_2, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: e, long_click: zrm_digit_3, swipe_up: zrm_digit_3, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: r, long_click: zrm_digit_4, swipe_up: zrm_digit_4, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: t, long_click: zrm_digit_5, swipe_up: zrm_digit_5, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: y, long_click: zrm_digit_6, swipe_up: zrm_digit_6, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: u, long_click: zrm_digit_7, swipe_up: zrm_digit_7, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: i, long_click: zrm_digit_8, swipe_up: zrm_digit_8, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: o, long_click: zrm_digit_9, swipe_up: zrm_digit_9, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: p, long_click: zrm_digit_0, swipe_up: zrm_digit_0, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {width: 1.787}
+      - {click: a, long_click: zrm_select_all, swipe_up: zrm_select_all, width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: s, long_click: ':', swipe_up: ':', label_symbol: '：', width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: d, long_click: ';', swipe_up: ';', label_symbol: '；', width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: f, long_click: '!', swipe_up: '!', label_symbol: '！', width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: g, long_click: '?', swipe_up: '?', label_symbol: '？', width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: h, long_click: '"', swipe_up: '"', label_symbol: '“”', width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: j, long_click: '[', swipe_up: '[', label_symbol: '「」', width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: k, long_click: '(', swipe_up: '(', label_symbol: '（', width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: l, long_click: ')', swipe_up: ')', label_symbol: '）', width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {width: 1.787}
+      - {click: zrm_shift, key_text_size: 22, key_back_color: zh_func_back_color, width: 12.5}
+      - {click: z, long_click: '\', swipe_up: '\', label_symbol: '、', width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: x, long_click: zrm_cut, swipe_up: zrm_cut, width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: c, long_click: zrm_copy, swipe_up: zrm_copy, width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: v, long_click: zrm_paste, swipe_up: zrm_paste, width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: b, long_click: '^', swipe_up: '^', label_symbol: '–', width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: n, long_click: _, swipe_up: _, label_symbol: '——', width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: m, long_click: '*', swipe_up: '*', label_symbol: '·', width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: zrm_backspace, key_text_size: 22, key_back_color: zh_func_back_color, width: 12.5}
+      - {click: zrm_number, composing: zrm_number_zh, key_text_size: 18, key_back_color: zh_func_back_color, width: 12.5}
+      - {click: ',', key_text_size: 22, label: '，', key_back_color: zh_key_back_color, width: 10.714}
+      - {click: zrm_space_zh, swipe_left: Left, swipe_right: Right, key_text_size: 18, key_back_color: zh_key_back_color, width: 53.57}
+      - {click: '.', key_text_size: 22, label: '。', key_back_color: zh_key_back_color, width: 10.714}
+      - {click: Return, composing: zrm_return_raw, key_text_size: 18, width: 12.5, key_back_color: zh_accent_color, key_text_color: accent_text_color}
       - {click: zrm_to_en, composing: zrm_to_en_zh, height: 44, width: 14, key_back_color: zh_bar_back_color, key_text_color: zh_bar_text_color, key_text_size: 15}
       - {click: zrm_trad, width: 11, key_back_color: zh_bar_back_color, key_text_color: zh_bar_text_color, key_text_size: 15}
       - {width: 50}
@@ -312,41 +455,41 @@ preset_keyboards:
     vertical_gap: 8
     round_corner: 9
     keys:
-      - {click: q, long_click: '1', swipe_up: '1', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: w, long_click: '2', swipe_up: '2', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: e, long_click: '3', swipe_up: '3', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: r, long_click: '4', swipe_up: '4', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: t, long_click: '5', swipe_up: '5', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: y, long_click: '6', swipe_up: '6', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: u, long_click: '7', swipe_up: '7', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: i, long_click: '8', swipe_up: '8', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: o, long_click: '9', swipe_up: '9', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: p, long_click: '0', swipe_up: '0', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {width: 5}
-      - {click: a, long_click: '~', swipe_up: '~', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: s, long_click: '@', swipe_up: '@', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: d, long_click: '#', swipe_up: '#', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: f, long_click: '!', swipe_up: '!', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: g, long_click: '%', swipe_up: '%', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: h, long_click: '&', swipe_up: '&', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: j, long_click: '*', swipe_up: '*', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: k, long_click: '(', swipe_up: '(', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: l, long_click: ')', swipe_up: ')', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {width: 5}
-      - {click: zrm_shift_en, key_text_size: 22, key_back_color: en_func_back_color, width: 15}
-      - {click: z, long_click: '''', swipe_up: '''', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: x, long_click: '/', swipe_up: '/', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: c, long_click: '-', swipe_up: '-', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: v, long_click: _, swipe_up: _, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: b, long_click: ':', swipe_up: ':', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: n, long_click: ';', swipe_up: ';', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: m, long_click: '?', swipe_up: '?', key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: zrm_backspace, key_text_size: 22, key_back_color: en_func_back_color, width: 15}
-      - {click: zrm_number, composing: zrm_number_en, key_back_color: en_func_back_color, width: 15}
-      - {click: ',', key_text_size: 22, key_back_color: en_key_back_color, width: 10}
-      - {click: zrm_space_en, swipe_left: Left, swipe_right: Right, key_text_size: 18, key_back_color: en_key_back_color, width: 50}
-      - {click: '.', key_text_size: 22, key_back_color: en_key_back_color, width: 10}
-      - {click: Return, composing: zrm_return_raw, width: 15, key_back_color: en_accent_color, key_text_color: accent_text_color}
+      - {click: q, long_click: zrm_digit_1, swipe_up: zrm_digit_1, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: w, long_click: zrm_digit_2, swipe_up: zrm_digit_2, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: e, long_click: zrm_digit_3, swipe_up: zrm_digit_3, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: r, long_click: zrm_digit_4, swipe_up: zrm_digit_4, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: t, long_click: zrm_digit_5, swipe_up: zrm_digit_5, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: y, long_click: zrm_digit_6, swipe_up: zrm_digit_6, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: u, long_click: zrm_digit_7, swipe_up: zrm_digit_7, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: i, long_click: zrm_digit_8, swipe_up: zrm_digit_8, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: o, long_click: zrm_digit_9, swipe_up: zrm_digit_9, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: p, long_click: zrm_digit_0, swipe_up: zrm_digit_0, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {width: 1.787}
+      - {click: a, long_click: '~', swipe_up: '~', width: 10.714, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: s, long_click: '!', swipe_up: '!', width: 10.714, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: d, long_click: '@', swipe_up: '@', width: 10.714, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: f, long_click: '#', swipe_up: '#', width: 10.714, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: g, long_click: '%', swipe_up: '%', width: 10.714, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: h, long_click: '&', swipe_up: '&', width: 10.714, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: j, long_click: '*', swipe_up: '*', width: 10.714, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: k, long_click: '(', swipe_up: '(', width: 10.714, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: l, long_click: ')', swipe_up: ')', width: 10.714, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {width: 1.787}
+      - {click: zrm_shift_en, key_text_size: 22, key_back_color: en_func_back_color, width: 12.5}
+      - {click: z, long_click: '''', swipe_up: '''', width: 10.714, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: x, long_click: '/', swipe_up: '/', width: 10.714, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: c, long_click: '-', swipe_up: '-', width: 10.714, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: v, long_click: _, swipe_up: _, width: 10.714, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: b, long_click: ':', swipe_up: ':', width: 10.714, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: n, long_click: ';', swipe_up: ';', width: 10.714, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: m, long_click: '?', swipe_up: '?', width: 10.714, key_back_color: en_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: zrm_backspace, key_text_size: 22, key_back_color: en_func_back_color, width: 12.5}
+      - {click: zrm_number, composing: zrm_number_en, key_text_size: 18, key_back_color: en_func_back_color, width: 12.5}
+      - {click: ',', key_text_size: 22, key_back_color: en_key_back_color, width: 10.714}
+      - {click: zrm_space_en, swipe_left: Left, swipe_right: Right, key_text_size: 18, key_back_color: en_key_back_color, width: 53.57}
+      - {click: '.', key_text_size: 22, key_back_color: en_key_back_color, width: 10.714}
+      - {click: Return, composing: zrm_return_raw, key_text_size: 18, width: 12.5, key_back_color: en_accent_color, key_text_color: accent_text_color}
       - {click: zrm_to_zh, composing: zrm_to_zh_en, height: 44, width: 14, key_back_color: en_bar_back_color, key_text_color: en_bar_text_color, key_text_size: 15}
       - {click: zrm_en_raw, width: 11, key_back_color: en_bar_back_color, key_text_color: en_bar_text_color, key_text_size: 15}
       - {width: 50}
@@ -384,7 +527,7 @@ preset_keyboards:
       - {click: zrm_space_num, key_text_size: 18, key_back_color: zh_key_back_color, width: 23}
       - {click: '0', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 23}
       - {click: '.', key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3, width: 23}
-      - {click: Return, key_back_color: zh_accent_color, key_text_color: accent_text_color, width: 16}
+      - {click: Return, key_text_size: 18, key_back_color: zh_accent_color, key_text_color: accent_text_color, width: 16}
       - {click: Keyboard_default, height: 44, width: 25, key_back_color: zh_bar_back_color, key_text_color: zh_bar_text_color, key_text_size: 15}
       - {width: 50}
       - {click: zrm_symbols_ascii, width: 12.5, key_back_color: zh_bar_back_color, key_text_color: zh_bar_text_color, key_text_size: 15}

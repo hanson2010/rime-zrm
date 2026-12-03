@@ -49,6 +49,7 @@ engine:
     - script_translator
     - lua_translator@*zrm_uppercase  # 大写字母开头的输入作为候选，见 lua/zrm_uppercase.lua
   filters:
+    - lua_filter@*zrm_punct_comment  # 标点候选注释：去掉「〔半角〕」「〔全角〕」，间隔号注明 Unicode 名称，见 lua/zrm_punct_comment.lua
     - simplifier@traditionalize
     - uniquifier
 
@@ -147,6 +148,19 @@ punctuator:
   import_preset: default
   half_shape:
     '\': 、   # 直接上屏顿号，不弹出选单
+    '/': '/'  # 直接上屏斜杠（顿号已在 Z 键长按上）
+    '~': ～   # U+FF5E 全角波浪号，直接上屏
+    '-': –    # U+2013 连接号（EN DASH），直接上屏
+    # B 键长按发送 ^（不用 -：输入中途 - 为上翻页），同样输出 U+2013
+    '^': –
+    # 间隔号用 · U+00B7（GB 18030）和 ‧ U+2027（Big5），不用日文片假名中点 ・ U+30FB
+    '*': [ ·, ‧, '*', ＊, × ]   # 首选 ·（M 键长按提示也显示 ·）
+    # 交替输出「 和 」（J 键长按）；预设中 '[' 为列表，用「/=」整项替换
+    '[/=': { pair: [ 「, 」 ] }
+  full_shape:
+    '*': [ ·, ‧, ＊, × ]
+    '[/=': { pair: [ 「, 」 ] }
+    '^': –
 
 # 中/英键发送 Control+Shift+F12，直接切换到 zrm_en（与方案列表中的其他方案无关）
 key_binder:

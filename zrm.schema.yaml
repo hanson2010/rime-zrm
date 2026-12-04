@@ -51,6 +51,7 @@ engine:
   filters:
     - lua_filter@*zrm_punct_comment  # 标点候选注释：去掉「〔半角〕」「〔全角〕」，间隔号注明 Unicode 名称，见 lua/zrm_punct_comment.lua
     - simplifier@traditionalize
+    - lua_filter@*zrm_multiline  # 自定义短语中的 \n 上屏为换行，见 lua/zrm_multiline.lua（须在简繁转换之后）
     - uniquifier
 
 speller:

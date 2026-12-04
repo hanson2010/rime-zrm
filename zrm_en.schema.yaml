@@ -43,6 +43,7 @@ engine:
     - table_translator
   filters:
     - lua_filter@*zrm_raw_first  # 原始输入排第一，见 lua/zrm_raw_first.lua
+    - lua_filter@*zrm_multiline  # 自定义短语中的 \n 上屏为换行，见 lua/zrm_multiline.lua
     - uniquifier
 
 speller:

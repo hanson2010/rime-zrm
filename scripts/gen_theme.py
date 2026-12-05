@@ -74,12 +74,12 @@ def main_keyboard(name, title, mode, transform, z_sym, z_label, mode_key, mode_h
     out += f"      - {{width: {ROW2_SPACER}}}\n"
     # 中文键盘上长按输出与按键不同的字符（见 zrm.schema.yaml 的 punctuator），键上提示显示实际输出
     # 中文键盘：A X C V 为编辑功能（同 Ctrl 快捷键）；第二行 S–G 句中/句末标点，H–L 成对标点；
-    # 第三行 B–M 连接号（U+2013）、破折号、间隔号。“” 和「」各占一键，交替输出前后两半。
+    # 第三行 B–M 连接号（U+2013）、破折号（U+2014）、间隔号。“” 和「」各占一键，交替输出前后两半。
     if mode == "zh":
         row2, row3 = ["zrm_select_all", ":", ";", "!", "?", '"', "[", "(", ")"], \
                      ["zrm_cut", "zrm_copy", "zrm_paste", "^", "_", "*"]
         sym_labels = {"s": "：", "d": "；", "f": "！", "g": "？", "h": "“”", "j": "「」",
-                      "k": "（", "l": "）", "b": "–", "n": "——", "m": "·"}
+                      "k": "（", "l": "）", "b": "–", "n": "—", "m": "·"}
     else:
         # 按电脑键盘数字行上档字符的顺序（省略 $ ^）
         row2, row3, sym_labels = list("~!@#%&*()"), list("/-_:;?"), {}

@@ -427,7 +427,7 @@ preset_keyboards:
       - {click: c, long_click: zrm_copy, swipe_up: zrm_copy, width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
       - {click: v, long_click: zrm_paste, swipe_up: zrm_paste, width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
       - {click: b, long_click: '^', swipe_up: '^', label_symbol: '–', width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
-      - {click: n, long_click: _, swipe_up: _, label_symbol: '——', width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
+      - {click: n, long_click: _, swipe_up: _, label_symbol: '—', width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
       - {click: m, long_click: '*', swipe_up: '*', label_symbol: '·', width: 10.714, key_back_color: zh_key_back_color, key_text_size: 22, key_text_offset_y: 3}
       - {click: zrm_backspace, key_text_size: 22, key_back_color: zh_func_back_color, width: 12.5}
       - {click: zrm_number, composing: zrm_number_zh, key_text_size: 18, key_back_color: zh_func_back_color, width: 12.5}

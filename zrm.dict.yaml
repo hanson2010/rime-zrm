@@ -14,4 +14,5 @@ import_tables:
   - cn_dicts/ext      # 扩展词库
   - cn_dicts/tencent  # 腾讯词向量
   - cn_dicts/others   # 杂项
+  - cn_dicts/rare     # 生僻字表（无权重，排在最后）
 ...

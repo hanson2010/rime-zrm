@@ -47,6 +47,7 @@ engine:
     - punct_translator
     - table_translator@custom_phrase
     - script_translator
+    - table_translator@cn_en  # 中英混合词，如 C语言（cyuyj 或 Cyuyj）
     - lua_translator@*zrm_uppercase  # 大写字母开头的输入作为候选，见 lua/zrm_uppercase.lua
   filters:
     - lua_filter@*zrm_raw_preedit  # 输入中只显示按下的字母，不展开为全拼，见 lua/zrm_raw_preedit.lua（须在简繁转换之前）
@@ -103,6 +104,19 @@ custom_phrase:
   enable_completion: false
   enable_sentence: false
   initial_quality: 99
+
+# 中英混合词：en_dicts/cn_en_double_pinyin.txt（雾凇拼音），编码为双拼按键，
+# 大小写两种编码都收录；uppercase 标签使大写字母开头的输入也能查到
+cn_en:
+  dictionary: ""
+  user_dict: en_dicts/cn_en_double_pinyin
+  db_class: stabledb
+  tags: [ abc, uppercase ]
+  enable_completion: false
+  enable_sentence: false
+  initial_quality: 0.5
+  comment_format:
+    - xform/^.+$//
 
 # 简繁转换
 traditionalize:

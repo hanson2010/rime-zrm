@@ -30,6 +30,7 @@ switches:
 engine:
   processors:
     - ascii_composer
+    - lua_processor@*zrm_caps  # 大写字母直接上屏，见 lua/zrm_caps.lua
     - recognizer
     - key_binder
     - speller
@@ -47,8 +48,7 @@ engine:
     - punct_translator
     - table_translator@custom_phrase
     - script_translator
-    - table_translator@cn_en  # 中英混合词，如 C语言（cyuyj 或 Cyuyj）
-    - lua_translator@*zrm_uppercase  # 大写字母开头的输入作为候选，见 lua/zrm_uppercase.lua
+    - table_translator@cn_en  # 中英混合词，如 C语言（cyuyj）
   filters:
     - lua_filter@*zrm_raw_preedit  # 输入中只显示按下的字母，不展开为全拼，见 lua/zrm_raw_preedit.lua（须在简繁转换之前）
     - lua_filter@*zrm_punct_comment  # 标点候选注释：去掉「〔半角〕」「〔全角〕」，间隔号注明 Unicode 名称，见 lua/zrm_punct_comment.lua
@@ -105,13 +105,11 @@ custom_phrase:
   enable_sentence: false
   initial_quality: 99
 
-# 中英混合词：en_dicts/cn_en_double_pinyin.txt（雾凇拼音），编码为双拼按键，
-# 大小写两种编码都收录；uppercase 标签使大写字母开头的输入也能查到
+# 中英混合词：en_dicts/cn_en_double_pinyin.txt（雾凇拼音），编码为双拼按键
 cn_en:
   dictionary: ""
   user_dict: en_dicts/cn_en_double_pinyin
   db_class: stabledb
-  tags: [ abc, uppercase ]
   enable_completion: false
   enable_sentence: false
   initial_quality: 0.5
@@ -131,13 +129,13 @@ punctuator:
     '/': '/'  # 直接上屏斜杠（顿号已在 Z 键长按上）
     '~': ～   # U+FF5E 全角波浪号，直接上屏
     '-': –    # U+2013 连接号（EN DASH），直接上屏
-    # D 键长按发送 ^（不用 -：输入中途 - 为上翻页），同样输出 U+2013
+    # F 键长按发送 ^（不用 -：输入中途 - 为上翻页），同样输出 U+2013
     '^': –
-    # F 键长按发送 _，输出一个破折号 U+2014（预设为两个）
+    # G 键长按发送 _，输出一个破折号 U+2014（预设为两个）
     '_': —
     # 间隔号用 · U+00B7（GB 18030）和 ‧ U+2027（Big5），不用日文片假名中点 ・ U+30FB
-    '*': [ ·, ‧, '*', ＊, × ]   # 首选 ·（G 键长按提示也显示 ·）
-    # 交替输出「 和 」（J 键长按）；预设中 '[' 为列表，用「/=」整项替换
+    '*': [ ·, ‧, '*', ＊, × ]   # 首选 ·（H 键长按提示也显示 ·）
+    # 交替输出「 和 」；预设中 '[' 为列表，用「/=」整项替换
     '[/=': { pair: [ 「, 」 ] }
   full_shape:
     '*': [ ·, ‧, ＊, × ]

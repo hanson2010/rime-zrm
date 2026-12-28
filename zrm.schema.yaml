@@ -51,7 +51,7 @@ engine:
     - table_translator@cn_en  # 中英混合词，如 C语言（cyuyj）
   filters:
     - lua_filter@*zrm_raw_preedit  # 输入中只显示按下的字母，不展开为全拼，见 lua/zrm_raw_preedit.lua（须在简繁转换之前）
-    - lua_filter@*zrm_punct_comment  # 标点候选注释：去掉「〔半角〕」「〔全角〕」，间隔号注明 Unicode 名称，见 lua/zrm_punct_comment.lua
+    - lua_filter@*zrm_punct_comment  # 标点候选注释：去掉「〔半角〕」「〔全角〕」，间隔号、连接号和破折号注明 Unicode 名称，见 lua/zrm_punct_comment.lua
     - simplifier@traditionalize
     - lua_filter@*zrm_multiline  # 自定义短语中的 \n 上屏为换行，见 lua/zrm_multiline.lua（须在简繁转换之后）
     - uniquifier
@@ -129,10 +129,10 @@ punctuator:
     '/': '/'  # 直接上屏斜杠（顿号已在 Z 键长按上）
     '~': ～   # U+FF5E 全角波浪号，直接上屏
     '-': –    # U+2013 连接号（EN DASH），直接上屏
-    # F 键长按发送 ^（不用 -：输入中途 - 为上翻页），同样输出 U+2013
-    '^': –
-    # G 键长按发送 _，输出一个破折号 U+2014（预设为两个）
-    '_': —
+    # F 键长按发送 ^（不用 -：输入中途 - 为上翻页），直接上屏连字符 -
+    '^': '-'
+    # G 键长按发送 _，弹出候选：连接号 U+2013、破折号 U+2014
+    '_': [ –, — ]
     # 间隔号用 · U+00B7（GB 18030）和 ‧ U+2027（Big5），不用日文片假名中点 ・ U+30FB
     '*': [ ·, ‧, '*', ＊, × ]   # 首选 ·（H 键长按提示也显示 ·）
     # 交替输出「 和 」；预设中 '[' 为列表，用「/=」整项替换
@@ -140,8 +140,8 @@ punctuator:
   full_shape:
     '*': [ ·, ‧, ＊, × ]
     '[/=': { pair: [ 「, 」 ] }
-    '^': –
-    '_': —
+    '^': '-'
+    '_': [ –, — ]
 
 # 中/英键发送 Control+Shift+F12，直接切换到 zrm_en（与方案列表中的其他方案无关）
 key_binder:
